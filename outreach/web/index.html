@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>开发信工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/ui.js"></script><script defer src="/guide.js"></script><script defer src="/account.js"></script></head>
+<body>
+<aside>
+  <strong class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#9ce2c4"/><path d="M6 10h20v13H6z" fill="#154c40"/><path d="M6 10l10 8 10-8" stroke="#9ce2c4" fill="none" stroke-width="2"/></svg>开发信工作台</strong>
+  <nav aria-label="工作台"><button data-view="intake" class="selected">报价与联系人</button><button id="open-website" type="button" disabled>内置浏览器</button><button data-view="mailbox">业务邮箱</button><button data-view="review">审核与预览</button><button data-view="queue">发送与回信</button><button data-view="templates">个人模板</button><button data-view="settings">设置</button><button data-view="browser" class="lab" hidden>模拟平台</button></nav>
+  <span id="identity">请选择发件身份</span><small id="app-version"></small>
+</aside>
+<main>
+  <header><h1 id="heading">报价与联系人</h1><div class="toolbar"><span id="mode-mark" class="tag"></span><button id="refresh" class="quiet">刷新状态</button></div></header>
+  <div id="notice" role="status" hidden><span id="notice-text"></span> <button class="quiet" id="clear-notice">已查看</button></div><div id="status" role="status" aria-live="polite"></div>
+  <section id="intake">
+    <article class="guide"><div><div class="steps" aria-label="准备进度"><span>1　选报价</span><i></i><span>2　选客户</span><i></i><span>3　核对邮件</span></div>
+      <h2 id="next-title">正在读取本机数据…</h2><div id="next-detail" class="subtle" aria-live="polite"></div></div>
+      <div class="toolbar"><button id="next-step" disabled>下一步</button><button class="quiet" id="try-example" hidden>用示例体验</button><button class="quiet" id="trial-exit-example" hidden>退出示例，使用自己的表格</button></div></article>
+    <div class="split">
+      <article id="quote-card"><div class="card-title"><h2>产品报价</h2><span id="quote-count" class="tag"></span></div><form id="quotes-form">
+        <label class="drop" id="drop-quote"><strong>选择报价表</strong><span>或拖入 XLSX / XLSM 文件</span><input type="file" id="quote-file" accept=".xlsx,.xlsm" required></label><div id="quote-controls" hidden>
+        <label>工作表<select name="sheet" id="sheets" required><option value="">请选择工作表</option></select></label>
+        <details id="default-fields"><summary>表内未填的商务条件</summary><div class="fields">
+          <label>缺省币种<input name="currency" placeholder="如 USD"></label><label>缺省贸易条款<input name="terms" placeholder="如 EXW"></label>
+          <label>缺省有效截止日<input type="date" name="valid_through"></label><label>缺省交期<input name="lead" placeholder="如 3–5 business days"></label>
+        </div></details><button id="load-quotes">读取报价</button></div> <button id="cancel-quote-import" class="quiet" type="button" hidden>放弃变动，沿用已导入的报价</button>
+      </form><p id="quote-feedback" role="status" aria-live="polite"></p><p id="quote-pending" role="status"></p><p id="quote-meta" class="subtle"></p><button id="fill-open" class="quiet" hidden>批量补齐空白项</button><p id="missing-fields" class="subtle"></p></article>
+      <article id="contact-card"><div class="card-title"><h2>客户名单</h2><span id="contact-count" class="tag"></span></div>
+        <form id="contacts-form">
+          <label class="drop" id="drop-contact"><strong>选择联系人表</strong><span>或拖入 XLSX / CSV 文件</span><input type="file" id="contacts-file" accept=".xlsx,.csv" required></label>
+          <div id="contact-excel" hidden>
+            <label>联系人工作表<select id="contact-sheets" name="sheet" required></select></label>
+            <label>无时区的需求时间所用来源时区<input name="zone" placeholder="如 Asia/Shanghai"></label><small>仅对未写时区的时间生效。请按名单的实际来源选择。</small>
+          </div>
+          <button id="load-contacts" hidden>读取联系人</button> <button id="cancel-contacts-import" class="quiet" type="button" hidden>放弃变动，沿用已导入的联系人</button>
+        </form>
+        <div class="toolbar"><button id="contact-new" class="quiet">手动添加</button><button id="contact-list" class="quiet" hidden>查看和修改</button><a href="/contact-template.xlsx" download>下载 XLSX 联系人模板</a></div>
+        <p class="subtle">使用已核实名单。选新文件会替换本批名单，追加单人请用「手动添加」。</p>
+        <p id="contacts-feedback" role="status" aria-live="polite"></p><p id="contacts-pending" role="status"></p><p id="contacts-meta" class="subtle"></p>
+        <details><summary>跳过名单与负责人</summary><label>本机跳过名单 TXT 或 MD<input type="file" id="skip-file" accept=".txt,.md"></label>
+        <label>本机负责人记录 JSON<input type="file" id="owners-file" accept=".json"></label>
+        <p id="source-count" class="subtle"></p></details>
+      </article>
+    </div>
+    <article id="quote-section" hidden><div class="card-title"><h2>报价明细</h2><button class="quiet" id="issue-only">只看待核</button></div><div id="quote-list" class="scroll"></div></article>
+  </section>
+  <section id="review" hidden>
+    <article id="summary" hidden><div id="totals"></div><div id="batch-note"></div><div class="toolbar"><button id="to-mail">查看邮件</button><button id="to-issues" class="quiet">处理待核</button><button id="to-intake" class="quiet">返回准备</button><button id="to-account" class="quiet">设置邮箱</button><button id="review-exit-example" class="quiet" hidden>退出示例，使用自己的表格</button></div></article>
+    <article class="toolbar"><label>使用模板<select id="template-select"></select></label><button id="make-preview">生成本批预览</button><button id="demo-preview" class="quiet">打开虚构样信预览</button><span id="preview-progress" role="status" aria-live="polite"></span></article>
+    <article><details><summary>调整本批发信设置</summary><form id="overrides-form" class="fields">
+      <label>发送方式<select name="mode"><option value="">个人默认值</option><option value="individual">逐封</option><option value="bcc">密送</option></select></label>
+      <label>间隔秒数<input name="interval" type="number" min="1" max="86400" placeholder="个人默认值"></label>
+      <label>时区<input name="zone" placeholder="个人默认值"></label><label>单封密送上限<input name="bcc_limit" type="number" min="1" placeholder="个人默认值"></label>
+    </form></details></article>
+    <article id="issue-panel"><h2>本批检查</h2><p id="review-guide" role="status" aria-live="polite"></p><div id="held"></div></article>
+    <article id="diff-panel"><details><summary>与上一版对比</summary><div id="changes"></div></details></article>
+    <article id="final-mail"><h2>邮件预览</h2><p id="version" class="subtle"></p>
+      <label>邮件<select id="mail-select"></select></label><div id="envelope" class="envelope"></div><iframe id="mail-preview" title="HTML 邮件预览" sandbox></iframe>
+      <details><summary>纯文本与报价依据</summary><pre id="mail-text"></pre><div id="mail-evidence"></div></details>
+      <p id="sample-help" class="subtle"></p><button id="send-sample" class="quiet" type="button">确认发送一封样信</button>
+      <details id="schedule-sample" hidden><summary>定时发送虚构样信</summary>
+        <form id="sample-schedule-form"><div class="fields">
+          <label>样信开始<input name="starts" type="datetime-local" required></label>
+          <label>样信截止<input name="ends" type="datetime-local" required></label>
+        </div><p id="sample-zone" class="subtle"></p><button>确认定时样信</button></form>
+      </details>
+    </article>
+    <article id="send-panel"><h2>确认本批时段</h2><p id="send-info"></p><form id="approve-form">
+      <div class="fields"><label>开始<input type="datetime-local" name="starts" id="starts" required></label><label>结束<input type="datetime-local" name="ends" required></label></div><p id="schedule-zone" class="subtle"></p>
+      <div id="approve-feedback" role="alert"></div><button>核对并确认发送</button>
+    </form></article>
+  </section>
+  <section id="queue" hidden>
+    <article id="trial-queue-note" hidden><p>关闭试用窗口会暂停尚未提交的批次，撤下尚未提交的定时样信。已开始提交的邮件请查看结果。重新打开后，须在原批准时段内手动确认续发。</p></article>
+    <article id="queue-batches"><h2>批次与续发</h2><div id="batches"></div></article>
+    <article id="queue-replies"><div class="toolbar"><h2>已发送、回信与退信</h2><button id="reconcile" class="quiet">连接邮箱核对</button><button id="diagnose" class="quiet">DeepSeek 诊断</button></div><div id="mail-feedback" role="status" aria-live="polite"></div><div id="diagnostic-result"></div><div id="samples"></div><div id="reply-log"></div>
+    <label>导入缺少原信引用的样信回信 .eml<input type="file" id="sample-eml" accept=".eml"></label></article>
+  </section>
+  <section id="templates" hidden><article><h2>按产品保存模板</h2><label>载入模板<select id="template-load"></select></label>
+    <form id="template-form"><label>模板名称<input name="name" required></label><label>主题<input name="subject" required></label><label>开头<textarea name="intro" rows="4" required></textarea></label><label>结尾<textarea name="closing" rows="8" required></textarea></label>
+    <p class="subtle">变量可用 {parts}、{sender}、{organization}、{channels}、{name} 和 {company}。密送使用通用称呼。</p><button>保存模板</button> <button id="model-draft" class="quiet" type="button">DeepSeek 润色草稿</button></form>
+  </article></section>
+  <section id="browser" hidden><article><h2>模拟平台与恢复</h2><div class="toolbar">
+    <button data-mock="regular">模拟登录 / 重试</button><button class="quiet" data-mock="expired">模拟会话过期</button><button class="quiet" data-mock="changed">模拟入口改版</button><button class="quiet" id="mock-model">用 DeepSeek 核对模拟入口</button>
+    </div><p id="mock-state"></p><iframe id="mock-frame" title="内置模拟平台" src="/mock/expired" sandbox="allow-same-origin"></iframe>
+  </article></section>
+  <section id="mailbox" hidden>
+      <article id="mailbox-config" hidden><h2>添加或检查发件邮箱</h2>
+        <p class="subtle">登录检查只需本人获准使用的邮箱和客户端授权码。姓名和公司用于保存发件身份。</p>
+        <label>已保存身份<select id="account-select"></select></label><form id="account-form" autocomplete="off">
+        <div class="fields"><label>发件邮箱<input name="address" type="email" required maxlength="254"></label>
+        <label>密码或授权码<input name="password" type="password" autocomplete="off" maxlength="1024"></label></div>
+        <p id="account-provider-note" class="subtle"></p>
+        <p id="account-target" class="subtle"></p>
+        <div class="toolbar"><button type="button" id="probe">登录邮箱并检查连接</button></div>
+        <div id="account-feedback" role="status" aria-live="polite"></div>
+        <ul id="account-results" hidden></ul>
+        <p class="subtle">检查会连接 SMTP 和 IMAP 并只读确认目录。点「保存身份」才使用 Windows 凭据保护保存授权码。</p>
+        <details id="server-fields"><summary>高级设置 · 服务商、服务器与目录</summary>
+          <label>邮箱服务商<select name="provider"><option value="qq">个人 QQ 邮箱</option><option value="aliyun">阿里企业邮箱（含 Bluelite）</option><option value="custom">自定义加密服务器</option></select></label>
+          <div class="toolbar"><button type="button" class="quiet" id="aliyun">填写阿里邮箱服务器</button></div>
+          <div id="account-server-inputs" class="fields"><label>SMTP 主机<input name="smtp_host"></label><label>SMTP 端口<input name="smtp_port" type="number" min="1" max="65535"></label>
+          <label>SMTP 加密<select name="smtp_mode"><option value="tls">TLS</option><option value="starttls">STARTTLS</option></select></label><label>IMAP 主机<input name="imap_host"></label>
+          <label>IMAP TLS 端口<input type="number" name="imap_port" min="1" max="65535"></label><label>邮箱登录名<input name="username" placeholder="留空时使用发件邮箱"></label></div>
+          <label>IMAP 已发送文件夹<input name="sent_folder" placeholder="留空可在登录检查时识别"></label>
+        </details>
+        <div class="fields"><label>发件姓名<input name="name" required></label><label>公司<input name="organization" required></label></div>
+        <div class="toolbar"><button class="quiet" id="save-account">保存身份</button></div>
+        <details id="account-optional"><summary>可选设置 · 样信和联系渠道</summary>
+          <label>本人样信测试邮箱<input name="sample_to" type="email"></label>
+          <p class="subtle">样信只会发送到这次确认的本人测试邮箱。</p>
+          <label>联系渠道<textarea rows="2" name="channels" placeholder="Teams 或 WhatsApp"></textarea></label>
+          <label>内部邮箱域名，逗号分隔<input name="internal_domains"></label>
+        </details>
+      </form></article>
+  </section>
+  <section id="settings" hidden>
+    <div class="split">
+      <article><h2>默认发送设置</h2><form id="preferences-form">
+        <label>发送方式<select name="mode"><option value="individual">逐封</option><option value="bcc">密送</option></select></label>
+        <label>间隔秒数<input name="interval" type="number" min="1" max="86400" placeholder="留空自动按人数计算"></label><label>时区<input name="zone" required placeholder="Asia/Shanghai"></label>
+        <label>单封密送客户上限<input name="bcc_limit" type="number" min="0"></label>
+        <p class="subtle">未设置间隔时，按实际客户数使用 30、45 或 60 秒。填写后使用设定值，单批可另行调整。</p><button>保存发送设置</button>
+      </form></article><article><h2>团队 DeepSeek</h2><form id="model-form">
+        <label>模型名称<input name="model"></label><label>API 密钥<input name="key" type="password" autocomplete="new-password" placeholder="留空沿用本机已保存的值"></label><button>保存模型设置</button>
+      </form><button id="test-model" type="button" class="quiet">用虚构诊断检查连接</button><div id="model-feedback" role="status" aria-live="polite"></div></article>
+    </div>
+  </section>
+</main>
+<dialog id="people-dialog"><div class="card-title"><h2>本批联系人</h2><button class="quiet" id="people-close">关闭</button></div><input type="search" id="person-search" aria-label="查找联系人" placeholder="按公司、姓名、邮箱或料号查找"><div id="people"></div></dialog>
+<dialog id="contact-dialog"><form id="person-form"><h2 id="person-title">添加联系人</h2><p class="subtle" id="person-tip"></p><div class="fields">
+<label>公司名称<input name="company" required></label><label>联系人姓名<input name="name" required></label>
+<label>客户邮箱<input name="email" type="email" required></label><label>主推料号<select name="part" required></select></label>
+<label>实际需求时间<input type="datetime-local" name="demand_at" step="1" required></label><label>时间所属时区<input name="zone" required list="timezones"></label>
+<label>实际核实日期<input type="date" name="verified_on" required></label><label>联系类型<select name="purpose"><option value="initial">首次开发</option><option value="follow-up">跟进已有邮件</option></select></label></div>
+<label>核实依据<input name="source" placeholder="例如，客户询价邮件或联系人记录" required></label>
+<details id="person-source" hidden><summary>查看原表值</summary><pre id="person-raw"></pre></details>
+<p class="subtle">请依据近 14 天内的实际需求和核实记录填写。修改只保存在工作台。</p><p id="person-error" role="alert"></p><div class="toolbar"><button>保存联系人</button><button type="button" class="quiet" id="person-close">取消</button><button type="button" class="quiet" id="person-remove">移出本批</button></div></form></dialog>
+<datalist id="timezones"><option value="Asia/Shanghai">北京时间</option><option value="UTC">世界时</option><option value="America/New_York">纽约</option><option value="Europe/London">伦敦</option></datalist>
+<dialog id="fill-dialog"><form id="fill-form"><h2>批量补齐空白项</h2><p>只补充空白处，已有值、标红和跳过的行保持不变。请按实际报价依据填写。</p><div class="fields"><label>币种<input name="currency" placeholder="USD"></label><label>贸易条款<input name="terms" placeholder="EXW"></label><label>交期<input name="lead" placeholder="3–5 business days"></label><label>有效截止日<input name="valid_through" type="date"></label></div><p id="fill-error" role="alert"></p><div class="toolbar"><button>应用到空白项</button><button type="button" class="quiet" id="fill-close">取消</button></div></form></dialog>
+<dialog id="row-dialog">
+  <form id="row-form"><h2>核对报价</h2><p class="bad" id="quote-problem"></p><input name="row" type="hidden"><input name="source_version" type="hidden"><pre id="row-evidence"></pre><div class="fields">
+    <label>完整料号<input name="part"></label><label>品牌<input name="brand"></label><label>规格<input name="description"></label><label>成色<input name="condition"></label>
+    <label>币种<input name="currency"></label><label>单价<input name="price"></label><label>表内数量<input name="quantity"></label><label>贸易条款<input name="terms"></label>
+    <label>交期<input name="lead"></label><label>有效截止日<input name="valid_through" type="date"></label>
+  </div><label>审核处理<select name="decision"><option value="">待核</option><option value="confirmed">确认当前值</option><option value="skipped">排除此行</option></select></label>
+  <div id="row-model"></div><div id="row-feedback" role="status" aria-live="polite"></div><div class="toolbar"><button>保存</button><button id="ask-quote" type="button" class="quiet">DeepSeek 查疑点</button><button id="close-row" type="button" class="quiet">关闭</button></div></form>
+</dialog>
+</body></html>
+

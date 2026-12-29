@@ -1,0 +1,2 @@
+ab9b5b398eb1a10edd092e2846bc85258b58528b23c6098c3dea80e85398e182  OutreachWorkbench-Trial-0.1.12.exe
+c0cd94a05553ed893038edbe5d050ef8fdbd3127061c9e979562a93eca13317f  OutreachWorkbench-Setup-0.1.12.exe

@@ -1,0 +1,84 @@
+OutreachWorkbench-Setup-0.1.12.exe payload entries 1462 SHA256 c0cd94a05553ed893038edbe5d050ef8fdbd3127061c9e979562a93eca13317f
+OutreachWorkbench-Trial-0.1.12.exe payload entries 1463 SHA256 ab9b5b398eb1a10edd092e2846bc85258b58528b23c6098c3dea80e85398e182
+test_fixed_tls_and_timeout_diagnostics (test_mail_check.MailCheckTests.test_fixed_tls_and_timeout_diagnostics) ... ok
+test_imap_rejection_does_not_claim_folder_results (test_mail_check.MailCheckTests.test_imap_rejection_does_not_claim_folder_results) ... ok
+test_offline_and_trial_are_separate_and_credentials_are_not_stored (test_mail_check.MailCheckTests.test_offline_and_trial_are_separate_and_credentials_are_not_stored) ... ok
+test_presets_are_explicit_and_ignore_old_server_fields (test_mail_check.MailCheckTests.test_presets_are_explicit_and_ignore_old_server_fields) ... ok
+test_qq_personal_and_enterprise_domain_rules (test_mail_check.MailCheckTests.test_qq_personal_and_enterprise_domain_rules) ... ok
+test_saved_secret_is_bound_to_service_and_target (test_mail_check.MailCheckTests.test_saved_secret_is_bound_to_service_and_target) ... ok
+test_smtp_failure_is_independent_and_only_read_only_imap_commands_are_used (test_mail_check.MailCheckTests.test_smtp_failure_is_independent_and_only_read_only_imap_commands_are_used) ... ok
+test_close_during_presubmit_leaves_the_formal_message_queued (test_release.ReleaseTests.test_close_during_presubmit_leaves_the_formal_message_queued) ... %TEMP%\Outreach012-xxxx\release-accept\setup\runtime\Lib\subprocess.py:1141: ResourceWarning: subprocess 15268 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_contact_and_template_changes_and_expiry_invalidate_preview (test_release.ReleaseTests.test_contact_and_template_changes_and_expiry_invalidate_preview) ... ok
+test_example_switch_preserves_own_data_and_controls (test_release.ReleaseTests.test_example_switch_preserves_own_data_and_controls) ... ok
+test_upgrade_blocks_legacy_queue_without_changing_data (test_release.ReleaseTests.test_upgrade_blocks_legacy_queue_without_changing_data) ... ok
+test_worker_stops_on_pending_import_or_modified_contacts_before_network (test_release.ReleaseTests.test_worker_stops_on_pending_import_or_modified_contacts_before_network) ... ok
+test_accepted_smtp_before_process_interrupt (test_workbench.WorkbenchTests.test_accepted_smtp_before_process_interrupt) ... ok
+test_approval_seal_and_diff (test_workbench.WorkbenchTests.test_approval_seal_and_diff) ... ok
+test_approval_window_zone (test_workbench.WorkbenchTests.test_approval_window_zone) ... ok
+test_bcc_count_and_sample_override (test_workbench.WorkbenchTests.test_bcc_count_and_sample_override) ... ok
+test_cancelling_pending_keeps_uncertain_mail_available_for_reconciliation (test_workbench.WorkbenchTests.test_cancelling_pending_keeps_uncertain_mail_available_for_reconciliation) ... ok
+test_configured_interval_controls_preview_window_queue_and_submission (test_workbench.WorkbenchTests.test_configured_interval_controls_preview_window_queue_and_submission) ... ok
+test_contact_csv_malformed_line_preserves_saved_contacts (test_workbench.WorkbenchTests.test_contact_csv_malformed_line_preserves_saved_contacts) ... ok
+test_contact_excel_sheet_selection_and_row_diagnostics (test_workbench.WorkbenchTests.test_contact_excel_sheet_selection_and_row_diagnostics) ... ok
+test_deadline_after_smtp_connect (test_workbench.WorkbenchTests.test_deadline_after_smtp_connect) ... ok
+test_delivery_delay_is_ignored_and_partial_bcc_bounce_tracks_only_failed_recipient (test_workbench.WorkbenchTests.test_delivery_delay_is_ignored_and_partial_bcc_bounce_tracks_only_failed_recipient) ... ok
+test_duplicate_quote_created_after_approval_pauses_before_submitting (test_workbench.WorkbenchTests.test_duplicate_quote_created_after_approval_pauses_before_submitting) ... ok
+test_duplicate_quotes_are_visible_and_do_not_block_unrelated_quotes (test_workbench.WorkbenchTests.test_duplicate_quotes_are_visible_and_do_not_block_unrelated_quotes) ... ok
+test_follow_up_7_30_rule (test_workbench.WorkbenchTests.test_follow_up_7_30_rule) ... ok
+test_linked_bounce_pauses_batch_and_holds_invalid_address (test_workbench.WorkbenchTests.test_linked_bounce_pauses_batch_and_holds_invalid_address) ... ok
+test_linked_reply_holds_follow_up (test_workbench.WorkbenchTests.test_linked_reply_holds_follow_up) ... ok
+test_mock_page_recovery_keeps_progress (test_workbench.WorkbenchTests.test_mock_page_recovery_keeps_progress) ... ok
+test_model_diagnostic_requires_confirmation_and_rejects_extra_fields (test_workbench.WorkbenchTests.test_model_diagnostic_requires_confirmation_and_rejects_extra_fields) ... ok
+test_normal_workbench_entry_points_through_approval_and_submission (test_workbench.WorkbenchTests.test_normal_workbench_entry_points_through_approval_and_submission) ... ok
+test_pause_restart_send_only_remaining (test_workbench.WorkbenchTests.test_pause_restart_send_only_remaining) ... ok
+test_pending_imports_survive_reopen_and_guard_formal_actions (test_workbench.WorkbenchTests.test_pending_imports_survive_reopen_and_guard_formal_actions) ... ok
+test_pre_data_timeout_can_resume_original_batch_after_confirmation (test_workbench.WorkbenchTests.test_pre_data_timeout_can_resume_original_batch_after_confirmation) ... ok
+test_preflight_owner_change_and_quote_expiry (test_workbench.WorkbenchTests.test_preflight_owner_change_and_quote_expiry) ... ok
+test_quote_uses_excel_date_cells_and_validates_comma_grouping (test_workbench.WorkbenchTests.test_quote_uses_excel_date_cells_and_validates_comma_grouping) ... ok
+test_sample_reply_without_thread_headers_links_only_one_matching_sample (test_workbench.WorkbenchTests.test_sample_reply_without_thread_headers_links_only_one_matching_sample) ... ok
+test_scheduled_miss_does_not_submit (test_workbench.WorkbenchTests.test_scheduled_miss_does_not_submit) ... ok
+test_scheduled_sample_wakes_in_window_once_and_misses_expired_window (test_workbench.WorkbenchTests.test_scheduled_sample_wakes_in_window_once_and_misses_expired_window) ... ok
+test_screen_and_merge (test_workbench.WorkbenchTests.test_screen_and_merge) ... ok
+test_skip_change_and_expiry_prevent_submission (test_workbench.WorkbenchTests.test_skip_change_and_expiry_prevent_submission) ... ok
+test_smtp_rejects_partial_bcc_without_submitting_data (test_workbench.WorkbenchTests.test_smtp_rejects_partial_bcc_without_submitting_data) ... ok
+test_timeout_pauses_batch_and_reports_submission_certainty (test_workbench.WorkbenchTests.test_timeout_pauses_batch_and_reports_submission_certainty) ... ok
+test_unknown_submission_requires_reconciliation (test_workbench.WorkbenchTests.test_unknown_submission_requires_reconciliation) ... ok
+test_windows_secrets_and_offline_send_lock (test_workbench.WorkbenchTests.test_windows_secrets_and_offline_send_lock) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 11.665s
+
+OK
+{
+  "messages": 43,
+  "merged": 8,
+  "recipient_part_pairs": 51,
+  "quote_rows": 13,
+  "excluded_quote_rows": 2,
+  "same_recipient_parts": true,
+  "input_demand_rows": 505,
+  "extra": 0,
+  "missing": 0,
+  "changed": 0,
+  "holds": {
+    "需求时间（demand_at）超出近 14 天，或晚于当前时间": 396,
+    "核实日期（verified_on）须为近 14 天内的实际核实日期": 12,
+    "公司或联系人已收过该料号": 8,
+    "同一买家同料号仅保留最新记录": 33,
+    "同公司同料号已有候选": 5
+  }
+}
+Formal mailbox: login check and save visible at 1292×828 before scrolling
+Windows Edge headless UI smoke passed
+0.1.12 package: 0.1.5 profile, quote switch, defaults, damaged XLSX, refresh, reopened and parallel windows, and both sample routes passed
+Native WebView2 sample quote: visible after all 3 switches
+Embedded trial: example, explicit exit, file isolation, single/multi-sheet, batch fill, zero reasons, edit, offline locks, mock recovery
+Trial process: duplicate launch reused one window and server; close ended the session; trial database retained.
+
+Hash : C0CD94A05553ED893038EDBE5D050EF8FDBD3127061C9E979562A93ECA13317F
+
+Hash : AB9B5B398EB1A10EDD092E2846BC85258B58528B23C6098C3DEA80E85398E182
+

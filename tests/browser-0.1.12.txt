@@ -1,0 +1,11 @@
+WebView2 website runtime 158.0.4370.61
+Compact navigation restored the full webpage area without changing its address
+Section switch preserved both pending workbench form and website form
+Main document ready status appeared before the slow resource; login shortcut was usable
+Slow-page navigation hint appeared before DOMContentLoaded; native login shortcut remained available
+Fixture: home/login, popup in same view, history, refresh, failure and retry, local API and navigation barriers
+WebView2 website runtime 158.0.4370.61
+Another workspace did not inherit fictional site cookie or storage
+WebView2 website runtime 158.0.4370.61
+Reopen retained fictional site cookie and storage; clear removed both without changing workbench
+Native browser checks passed.

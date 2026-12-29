@@ -1,0 +1,5 @@
+Cancelling the real-send confirmation created no batch and submitted no message.
+Trial: presets, read-only check before real use, saved identity, example send guard, old price guard, sample and linked reply verified.
+Restart: custom settings and encrypted authorization restored; no automatic delivery; explicit resume submitted exactly one own-data test email.
+Post-exit audit: 197 files; one protected credential; plaintext absent; two mock deliveries verified; one unsent scheduled sample.
+Race regression: delayed entry state, immediate demo click, outgoing preview requests [true], actions locked while pending, old schedule seal refused, current demo scheduled via UI.

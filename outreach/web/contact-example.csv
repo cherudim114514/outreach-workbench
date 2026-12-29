@@ -1,0 +1,3 @@
+company,name,email,part,demand_at,verified_on,source,purpose
+Example Buyer,Demo Buyer,buyer@example.test,DEMO-NVME-01,2026-12-10T09:00:00+08:00,2026-12-10,Synthetic example,initial
+

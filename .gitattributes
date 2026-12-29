@@ -1,0 +1,4 @@
+# Preserve source bytes for comparison with the packaged release.
+* -text
+*.exe binary
+*.png binary

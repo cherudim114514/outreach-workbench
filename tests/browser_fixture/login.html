@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>虚构登录</title>
+<h1>虚构登录</h1>
+<p>这里只记录虚构的浏览测试状态，无需填写任何账号。</p>
+<button id="remember">保存虚构状态</button>
+<p id="state"></p>
+<script>
+const show = () => {
+  const session = document.cookie.includes("fixture=fictional");
+  const stored = localStorage.getItem("fixture") === "fictional";
+  document.querySelector("#state").textContent = session && stored ? "虚构状态已保存" : "没有虚构状态";
+};
+document.querySelector("#remember").onclick = () => {
+  document.cookie = "fixture=fictional; Max-Age=300; Secure; SameSite=Lax; Path=/";
+  localStorage.setItem("fixture", "fictional");
+  show();
+};
+show();
+</script>
+</html>
